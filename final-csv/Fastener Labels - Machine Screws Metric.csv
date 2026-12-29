@@ -60,3 +60,59 @@ nut,hex,,M8,,
  , ,,M4,,
  , ,,M5,,
  , ,,M6,,
+,,,,,
+machine screw,pan head,black steel,M2,6mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M2,8mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M2,10mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M2,12mm,"HanTof kit, 25 pcs"
+nut,hex,black steel,M2,,"HanTof kit, 100 pcs"
+washer,flat,black steel,M2,,"HanTof kit, 100 pcs"
+machine screw,pan head,black steel,M2.5,6mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M2.5,8mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M2.5,12mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M2.5,16mm,"HanTof kit, 25 pcs"
+nut,hex,black steel,M2.5,,"HanTof kit, 100 pcs"
+washer,flat,black steel,M2.5,,"HanTof kit, 100 pcs"
+machine screw,pan head,black steel,M3,8mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M3,12mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M3,16mm,"HanTof kit, 25 pcs"
+machine screw,pan head,black steel,M3,20mm,"HanTof kit, 25 pcs"
+nut,hex,black steel,M3,,"HanTof kit, 100 pcs"
+washer,flat,black steel,M3,,"HanTof kit, 100 pcs"
+standoff,M-F,brass,M2,6+3mm,"M2 brass standoff kit, 40 pcs"
+standoff,F-F,brass,M2,6mm,"M2 brass standoff kit, 40 pcs"
+standoff,M-F,brass,M2,8+3mm,"M2 brass standoff kit, 40 pcs"
+standoff,F-F,brass,M2,8mm,"M2 brass standoff kit, 40 pcs"
+standoff,M-F,brass,M2,10+3mm,"M2 brass standoff kit, 40 pcs"
+standoff,F-F,brass,M2,10mm,"M2 brass standoff kit, 40 pcs"
+standoff,M-F,brass,M2,12+3mm,"M2 brass standoff kit, 40 pcs"
+standoff,F-F,brass,M2,12mm,"M2 brass standoff kit, 40 pcs"
+standoff,M-F,brass,M2,16+3mm,"M2 brass standoff kit, 40 pcs"
+standoff,F-F,brass,M2,16mm,"M2 brass standoff kit, 40 pcs"
+machine screw,pan head,steel,M2,5mm,"M2 brass standoff kit, 100 pcs per lid; not visible in photo"
+nut,hex,steel,M2,,"M2 brass standoff kit, 100 pcs per lid; not verified in photo"
+machine screw,pan head,black nylon,M2.5,8mm,"AvrestYPT kit, 25 pcs"
+machine screw,pan head,black nylon,M2.5,12mm,"AvrestYPT kit, 25 pcs"
+machine screw,pan head,black nylon,M2.5,20mm,"AvrestYPT kit, 25 pcs"
+nut,hex,black nylon,M2.5,,"AvrestYPT kit, 65 pcs"
+washer,flat nylon,black nylon,M2.5,,"AvrestYPT kit, 65 pcs; kit calls it 'Lock'"
+standoff,M-F,black nylon,M2.5,6+6mm,"AvrestYPT kit, 20 pcs"
+standoff,M-F,black nylon,M2.5,8+6mm,"AvrestYPT kit, 20 pcs"
+standoff,M-F,black nylon,M2.5,10+6mm,"AvrestYPT kit, 20 pcs"
+standoff,M-F,black nylon,M2.5,15+6mm,"AvrestYPT kit, 10 pcs"
+standoff,M-F,black nylon,M2.5,20+6mm,"AvrestYPT kit, 10 pcs"
+standoff,F-F,black nylon,M2.5,6mm,"AvrestYPT kit, 20 pcs"
+standoff,F-F,black nylon,M2.5,10mm,"AvrestYPT kit, 20 pcs"
+standoff,F-F,black nylon,M2.5,15mm,"AvrestYPT kit, 15 pcs"
+standoff,F-F,black nylon,M2.5,20mm,"AvrestYPT kit, 25 pcs"
+heat set insert,knurled,brass,M2,2mm,OD 3.2mm; pilot 2.8mm
+heat set insert,knurled,brass,M2,4mm,OD 3.2mm; pilot 2.8mm
+heat set insert,knurled,brass,M2,6mm,OD 3.2mm; pilot 2.8mm
+heat set insert,knurled,brass,M2.5,2.5mm,OD 3.5mm; pilot 3.15mm
+heat set insert,knurled,brass,M2.5,4mm,OD 3.5mm; pilot 3.15mm
+heat set insert,knurled,brass,M2.5,6mm,OD 3.5mm; pilot 3.15mm
+heat set insert,knurled,brass,M3,4mm,OD 4.2mm; pilot 3.75mm
+heat set insert,knurled,brass,M3,6mm,OD 4.2mm; pilot 3.75mm
+heat set insert,knurled,brass,M3,8mm,OD 4.2mm; pilot 3.75mm
+heat set insert,knurled,brass,M3,10mm,OD 4.2mm; pilot 3.75mm
+misc,assorted,,M3,,

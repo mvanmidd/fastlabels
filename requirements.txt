@@ -1,0 +1,4 @@
+pillow
+numpy
+manifold3d
+pyvista
