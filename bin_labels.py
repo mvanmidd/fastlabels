@@ -56,10 +56,11 @@ def paste_icon(im, icon, box):
 
 
 def load_inventory():
-    keys = set()
+    """Map item key -> notes"""
+    keys = {}
     for path in glob.glob("final-csv/*.csv"):
         with open(path, newline="") as f:
-            keys.update(tuple(r[k] for k in FIELDS) for r in csv.DictReader(f))
+            keys.update((tuple(r[k] for k in FIELDS), r["notes"]) for r in csv.DictReader(f))
     return keys
 
 
@@ -70,6 +71,8 @@ def load_bin(path):
     missing = [i for i in items if tuple(i[k] for k in FIELDS) not in inventory]
     if missing:
         sys.exit("Not in inventory: %s" % missing)
+    for i in items:
+        i["notes"] = inventory[tuple(i[k] for k in FIELDS)]
     return items
 
 
@@ -91,17 +94,21 @@ def header(item):
 def describe(item):
     """Two short lines: what it is, what it's made of."""
     cat, sub, style = item["category"], item["subcat"], item["style"]
+    if not style and "stainless" in item["notes"]:
+        style = "stainless"
     if cat == "misc":
         return "misc", ""
+    if sub == "assorted":
+        return {"washer": "washers", "machine screw": "assorted screws"}[cat], style
     if cat == "heat set insert":
         return cat, "brass"
     if cat == "standoff":
         return f"{sub} standoff", style
     if cat == "machine screw":
-        return ("socket head screw" if sub == "socket" else f"{sub} screw"), style or "stainless"
+        return ("socket head screw" if sub == "socket" else f"{sub} screw"), style
     if "nylon" in sub:
         return "flat washer", style or "white nylon"
-    return f"{sub} {cat}", style or "stainless"
+    return f"{sub} {cat}", style
 
 
 def draw_label(im, item, x, y, w, h):
@@ -141,7 +148,9 @@ def item_types(items):
     groups = {}
     for i in items:
         cat = i["category"]
-        if cat == "machine screw":
+        if cat == "machine screw" and i["subcat"] == "assorted":
+            name = "misc"
+        elif cat == "machine screw":
             name = "socket screws" if i["subcat"] == "socket" else "pan head screws"
         elif cat == "standoff":
             name = i["style"].split()[-1] + " standoffs"
@@ -166,14 +175,17 @@ def draw_bin_label(im, items, title, x, y, w):
     d.rectangle([px(x), px(y), px(x + w), px(y + w / 2)], outline=CUT, width=2)
     fit_text(d, (x + w / 2, y + 0.0 * s), title, w - 0.2, 0.42 * s, bold=True)
     types = item_types(items)
-    cols = -(-len(types) // 2)
+    rows = 1 if len(types) <= 4 else 2
+    cols = -(-len(types) // rows)
+    icon_h = 0.38 if rows == 2 else 0.8
+    top = 0.53 if rows == 2 else 0.68
     cw = (w - 0.1 * s) / cols
     for n, (name, icon_item, gauges) in enumerate(types):
         row, col = divmod(n, cols)
-        cx, cy = x + 0.05 * s + col * cw, y + (0.53 + row * 0.73) * s
-        paste_icon(im, icon_for(icon_item), (cx + 0.12 * s, cy, cw - 0.24 * s, 0.38 * s))
-        fit_text(d, (cx + cw / 2, cy + 0.38 * s), name, cw - 0.06 * s, 0.13 * s, bold=True)
-        fit_text(d, (cx + cw / 2, cy + 0.51 * s), " · ".join(gauges), cw - 0.06 * s, 0.12 * s, fill=GREY)
+        cx, cy = x + 0.05 * s + col * cw, y + (top + row * 0.73) * s
+        paste_icon(im, icon_for(icon_item), (cx + 0.12 * s, cy, cw - 0.24 * s, icon_h * s))
+        fit_text(d, (cx + cw / 2, cy + icon_h * s), name, cw - 0.06 * s, 0.13 * s, bold=True)
+        fit_text(d, (cx + cw / 2, cy + (icon_h + 0.13) * s), " · ".join(gauges), cw - 0.06 * s, 0.12 * s, fill=GREY)
 
 
 def draw_map(im, items, x, y, w, row_h):
@@ -181,6 +193,10 @@ def draw_map(im, items, x, y, w, row_h):
     ncols = max(int(i["col"]) + int(i["span"]) - 1 for i in items)
     cw = w / ncols
     comps = {}
+    for row in range(1, max(int(i["row"]) for i in items) + 1):  # outline every compartment, used or not
+        for col in range(1, ncols + 1):
+            if not any(int(i["row"]) == row and int(i["col"]) <= col < int(i["col"]) + int(i["span"]) for i in items):
+                comps[row, col, 1] = []
     for i in items:
         comps.setdefault((int(i["row"]), int(i["col"]), int(i["span"])), []).append(i)
     for (row, col, span), members in comps.items():
@@ -196,7 +212,7 @@ def draw_map(im, items, x, y, w, row_h):
             paste_icon(im, icon_for(item), (x0 + 0.1, cy + 0.125, bw - 0.2, icon_h))
             kind, material = describe(item)
             short = " ".join(filter(None, (material.replace("black ", "blk ").replace("white ", "wht "),
-                                            kind.replace(" screw", "").replace("socket head", "socket")
+                                            kind.replace("head screw", "head").replace("socket head", "socket")
                                             .replace("flat washer", "washer").replace("hex nut", "nut")
                                             .replace("heat set insert", "insert"))))
             fit_text(d, (x0 + bw / 2, cy + h - 0.12), short, bw - 0.08, 0.08, fill=GREY)
@@ -213,8 +229,7 @@ def bin_page(items, title):
 def main(path):
     items = load_bin(path)
     name = os.path.splitext(os.path.basename(path))[0]
-    gauges = sorted({i["gauge"] for i in items}, key=lambda g: float(g[1:]))
-    title = f"{gauges[0]} – {gauges[-1]} hardware"
+    title = name.upper().replace("-", " – ") + " hardware"  # m2-m3.csv -> "M2 – M3 hardware"
     sheets = list(label_sheets(items))
     pages = [(f"{name} labels" + (f" {n + 1}" if len(sheets) > 1 else ""), s) for n, s in enumerate(sheets)]
     pages.append((f"{name} bin label", bin_page(items, title)))

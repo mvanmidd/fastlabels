@@ -116,3 +116,12 @@ heat set insert,knurled,brass,M3,6mm,OD 4.2mm; pilot 3.75mm
 heat set insert,knurled,brass,M3,8mm,OD 4.2mm; pilot 3.75mm
 heat set insert,knurled,brass,M3,10mm,OD 4.2mm; pilot 3.75mm
 misc,assorted,,M3,,
+misc,assorted,,M4,,
+misc,assorted,,M5,,
+misc,assorted,,M6,,
+misc,assorted,,M8,,
+washer,assorted,,M4,,
+washer,assorted,,M5,,
+washer,assorted,,M6,,
+washer,assorted,,M8,,
+machine screw,assorted,,M6,24+ mm,any long M6

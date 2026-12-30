@@ -11,11 +11,11 @@ from manifold3d import CrossSection, Manifold
 from PIL import Image
 
 SEG = 72
-PITCH = {2: 0.4, 2.5: 0.45, 3: 0.5}
+PITCH = {2: 0.4, 2.5: 0.45, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25}
 PAN = {2: (4.0, 1.6), 2.5: (5.0, 2.0), 3: (5.6, 2.3)}  # head diameter, height
-SOCKET = {3: (5.5, 3.0, 2.5)}  # head diameter, height, hex key size
-NUT = {2: (4.0, 1.6), 2.5: (5.0, 2.0), 3: (5.5, 2.4)}  # across flats, height
-WASHER = {2: (5.0, 0.4), 2.5: (6.0, 0.5), 3: (7.0, 0.5)}  # OD, thickness
+SOCKET = {3: (5.5, 3.0, 2.5), 4: (7.0, 4.0, 3.0), 5: (8.5, 5.0, 4.0), 6: (10.0, 6.0, 5.0)}  # head diameter, height, hex key size
+NUT = {2: (4.0, 1.6), 2.5: (5.0, 2.0), 3: (5.5, 2.4), 4: (7.0, 3.2), 5: (8.0, 4.7), 6: (10.0, 5.2), 8: (13.0, 6.8)}  # across flats, height
+WASHER = {2: (5.0, 0.4), 2.5: (6.0, 0.5), 3: (7.0, 0.5), 4: (9.0, 0.8), 5: (10.0, 1.0), 6: (12.0, 1.6), 8: (16.0, 1.6)}  # OD, thickness
 STANDOFF_HEX = {2: 3.2, 2.5: 5.0}  # across flats
 INSERT = {2: (3.2, 2.8), 2.5: (3.5, 3.15), 3: (4.2, 3.75)}  # knurl OD, pilot OD
 
@@ -122,6 +122,8 @@ def misc():
 
 
 def _mm(text):
+    if "+" in text:  # open-ended, e.g. "24+ mm": draw something a bit longer
+        return float(text.split("+")[0]) * 1.25
     return float(text.replace("mm", ""))
 
 
@@ -132,7 +134,7 @@ def build(item):
         return misc(), "flat"
     d = float(item["gauge"].lstrip("M"))
     if cat == "machine screw":
-        return [(screw(d, _mm(item["length"]), "socket" if sub == "socket" else "pan"), style)], "long"
+        return [(screw(d, _mm(item["length"]), "pan" if sub == "pan head" else "socket"), style)], "long"
     if cat == "nut":
         return [(nut(d), style)], "flat"
     if cat == "washer":
